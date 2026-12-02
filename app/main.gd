@@ -21,8 +21,8 @@ var score_label := Label.new()
 var message := Label.new()
 var shade := ColorRect.new()
 var camera := Camera3D.new()
-var _clock := 0.0
 var sounds := {}
+var _clock := 0.0
 
 
 func _ready() -> void:
@@ -97,13 +97,16 @@ func _load_sounds() -> void:
 		add_child(player)
 		sounds[sound_name] = player
 
+
 func _listen() -> void:
 	session.turned.connect(_play.bind("turn"))
 	session.ate.connect(_play.bind("eat"))
 	session.died.connect(_play.bind("die"))
 
+
 func _play(sound_name: String) -> void:
 	sounds[sound_name].play()
+
 
 func _draw_session() -> void:
 	_draw_dragon()

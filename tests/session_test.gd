@@ -83,6 +83,7 @@ func test_a_turn_announces_itself_but_a_rejected_turn_does_not() -> void:
 	session.turn(Vector2i.DOWN)
 	assert_eq(heard, ["turned"] as Array[String])
 
+
 func test_eating_announces_once() -> void:
 	var session := Session.new(Vector2i(20, 20))
 	var heard: Array[String] = []
@@ -93,6 +94,7 @@ func test_eating_announces_once() -> void:
 		session.tick()
 	assert_eq(heard, ["ate"] as Array[String])
 
+
 func test_dying_announces_once_even_if_ticked_again() -> void:
 	var session := Session.new(Vector2i(10, 10))
 	var heard: Array[String] = []
@@ -101,6 +103,7 @@ func test_dying_announces_once_even_if_ticked_again() -> void:
 	for i in 8:
 		session.tick()
 	assert_eq(heard, ["died"] as Array[String])
+
 
 func _curled() -> Session:
 	var session := Session.new(Vector2i(10, 10))

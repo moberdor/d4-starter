@@ -4,6 +4,10 @@
 class_name Session
 extends RefCounted
 
+signal turned
+signal ate
+signal died
+
 const GROWTH := 2
 
 var board: Board
@@ -13,10 +17,6 @@ var score := 0
 var started := false
 var over := false
 var rng := RandomNumberGenerator.new()
-
-signal turned
-signal ate
-signal died
 
 
 func _init(grid_size: Vector2i, rng_seed := 0) -> void:
