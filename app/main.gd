@@ -13,7 +13,10 @@ const DIRECTIONS := {
 }
 const SOUNDS := ["turn", "eat", "die"]
 
-var session := Session.new(GRID, randi())
+var levels := Level.files()
+var level := 0
+var session: Session
+var stage: Stage
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var firefly := MeshInstance3D.new()
@@ -27,20 +30,24 @@ var _clock := 0.0
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
-	_build_stage()
+	firefly.mesh = meshes["firefly"]
+	add_child(firefly)
+	add_child(camera)
 	_build_hud()
 	_load_sounds()
-	_listen()
-	_draw_session()
+	_start(0)
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
 func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key and key.pressed and (session.over or not session.started):
+		var pick := key.keycode - KEY_1
+		if pick >= 0 and pick < levels.size():
+			_start(pick)
 	if session.over:
 		if event.is_action_pressed("ui_accept"):
-			session = Session.new(GRID, randi())
-			_listen()
-			_draw_session()
+			_start(level)
 		return
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
@@ -59,11 +66,24 @@ func _process(delta: float) -> void:
 
 ## Sky, light, and tiles live in app/stage.gd; the camera follows the head.
 func _build_stage() -> void:
-	add_child(Stage.new(session.board.tiles, meshes))
-	firefly.mesh = meshes["firefly"]
-	add_child(firefly)
-	add_child(camera)
+	if stage:
+		stage.free()
+	stage = Stage.new(session.board.tiles, meshes)
+	add_child(stage)
 	camera.position = _center(session.dragon.body[0]) + CAMERA_OFFSET
+
+
+func _start(index: int) -> void:
+	level = index
+	var garden := Level.load_file(levels[level])
+	if garden.errors.is_empty():
+		session = Session.from_level(garden, randi())
+	else:
+		push_warning("%s %s" % [levels[level], garden.errors[0]])
+		session = Session.new(GRID, randi())
+	_listen()
+	_build_stage()
+	_draw_session()
 
 
 func _build_hud() -> void:
@@ -117,7 +137,8 @@ func _draw_session() -> void:
 	if session.over:
 		message.text = "Lights out!\n%d fireflies eaten\nPress Enter to glow again" % session.score
 	else:
-		message.text = "Press an arrow key to crawl"
+		message.text = "Garden %d\nPress an arrow key to crawl" % (level + 1)
+	message.text += "\nPress 1-%d to pick a garden" % levels.size()
 
 
 func _draw_dragon() -> void:

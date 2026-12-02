@@ -32,6 +32,8 @@ already here from the starter; keep them accurate as you change things.
 | firefly | eating one scores 1 and grows the glowworm by 2 cells | `Session.firefly`, `build_firefly` |
 | score | fireflies eaten | `Session.score` |
 | lights out | the head hit a wall or the body, so the run stops and enter starts a new session | `Session.over` |
+| level | a garden drawn in a text file, one character per cell | `Level` in `core/level.gd`, `levels/*.txt` |
+| symbol | the character that stands for a tile kind in a level | `Board.TILES` |
 
 ## Where things live
 
@@ -43,7 +45,7 @@ The app displays the results of events handled by the core
 
 ## Adding a tile kind
 
-To add a tile kind, we first add its definition to Board.TILES in `core/board.gd`. Next, we create its 3D model in `tools/build_art.py` and register it in the tile builders. Then, we run deno task art to generate the updated models and deno task kit to inspect them.
+To add a tile kind, we first add its definition to Board.TILES in `core/board.gd`. Next, we create its 3D model in `tools/build_art.py` and register it in the tile builders. Then, we run deno task art to generate the updated models and deno task kit to inspect them. The `symbol` we give it in `Board.TILES` is the character that places it in a level file.
 
 ## Patterns, and what they bought us
 
@@ -58,6 +60,20 @@ Data driven design keeps tile definitions separate from their 3D models to make 
 - **The problem:** Mixing game rules with graphics makes code more difficult to test and maintain.
 - **The practice:** We separated game logic from the user interface as we did in our TypeScript projects.
 - **The mechanism:** Godot uses GDScript classes in `core/` to handle game rules independently of scene nodes while the `app/` folder handles visuals and input. This makes game testing easier, but requires keeping Godot dependencies out of the `core/`
+
+## Levels in text files
+
+Each garden is a text file in `levels/` with one character per cell.
+
+| Symbol | Meaning |
+| --- | --- |
+| `#` | hedge, the `wall` tile kind |
+| `.` | grass, the `floor` tile kind |
+| `>` | where the worm's head starts, facing right |
+
+`Level.parse` in `core/level.gd` turns the text into a board and a start. It looks the symbols up in `Board.TILES`, and a bad file gives errors with line numbers instead of crashing. `Session.from_level` starts a run on it, and the number keys in `app/main.gd` pick a garden.
+
+To add a garden, copy a file in `levels/` and redraw it. The game finds every `.txt` file there, in name order. `tests/level_test.gd` loads every file and fails if one has an error, if the worm would start in a hedge or crash on its first move, or if a firefly could land where the worm cannot reach.
 
 ## Sources we relied on
 
