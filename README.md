@@ -1,3 +1,19 @@
+# Purple Glowworm
+
+[Play Purple Glowworm]: https://moberdor.github.io/d4-starter/ 
+
+A 3D grid based worm game using generated 3D assets, scripted sound effects, and text based levels; built with Godot, GDScript, and Blender.
+
+Control a purple glowworm crawling through a garden at night. Eat glowing fireflies to grow and increase score while avoiding walls and your own body.
+
+## How to Play
+
+- Use arrow keys to change the direction of the glowworm
+- Collect fireflies to increase your score and grow by two cells
+- Avoid hitting walls and your own body
+- The game ends when the glowworm collides with a wall or its own body
+- Press Enter to restart after a game over 
+
 # D4 dev starter (proof of concept)
 
 A voxel dragon on a grid, snake rules: Godot and Blender, driven from text, with the same task
@@ -89,6 +105,10 @@ to the code's kit. The docstring at the top of `build_art.py` repeats these step
 - `scripts/godot.ts`: finds Godot, and fails the task when Godot prints script errors.
 - `scripts/check-boundary.ts`: the `core/` boundary gate (`deno task boundary`, part of `ci`).
 - `scripts/blender.ts`: finds the Blender app and opens a `.blend` in it.
+- `levels/`: Contains three text-based levels. Each character represents one grid cell, interpreted using the level character legend
+- `tools/build_sfx.py`: Generates game's sound effects using Python
+- `sfx/`: Contains generated sound files used by the game
+- `tests/`: Contains automated tests for gameplay, level loading, and sound related behavior where applicable
 
 ## Where this can go
 
