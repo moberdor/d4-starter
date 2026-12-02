@@ -14,6 +14,10 @@ var started := false
 var over := false
 var rng := RandomNumberGenerator.new()
 
+signal turned
+signal ate
+signal died
+
 
 func _init(grid_size: Vector2i, rng_seed := 0) -> void:
 	board = Board.bordered(grid_size)
@@ -24,7 +28,8 @@ func _init(grid_size: Vector2i, rng_seed := 0) -> void:
 
 func turn(direction: Vector2i) -> void:
 	started = true
-	dragon.turn(direction)
+	if dragon.turn(direction):
+		turned.emit()
 
 
 ## One step of the rules. TODO for D4: collisions with the dragon's own body and with
@@ -37,10 +42,12 @@ func tick() -> void:
 	var head := dragon.body[0]
 	if board.is_solid(head) or head in dragon.body.slice(1):
 		over = true
+		died.emit()
 	elif head == firefly:
 		score += 1
 		dragon.grow(GROWTH)
 		place_firefly()
+		ate.emit()
 
 
 func place_firefly() -> void:

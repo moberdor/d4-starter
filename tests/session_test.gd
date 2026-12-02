@@ -74,6 +74,34 @@ func test_chasing_the_tail_is_safe() -> void:
 	assert_eq(session.dragon.body[0], Vector2i(4, 5))
 
 
+func test_a_turn_announces_itself_but_a_rejected_turn_does_not() -> void:
+	var session := Session.new(Vector2i(10, 10))
+	var heard: Array[String] = []
+	session.turned.connect(func() -> void: heard.append("turned"))
+	session.turn(Vector2i.UP)
+	session.turn(Vector2i.UP)
+	session.turn(Vector2i.DOWN)
+	assert_eq(heard, ["turned"] as Array[String])
+
+func test_eating_announces_once() -> void:
+	var session := Session.new(Vector2i(20, 20))
+	var heard: Array[String] = []
+	session.ate.connect(func() -> void: heard.append("ate"))
+	session.firefly = Vector2i(11, 10)
+	session.turn(Vector2i.RIGHT)
+	for i in 3:
+		session.tick()
+	assert_eq(heard, ["ate"] as Array[String])
+
+func test_dying_announces_once_even_if_ticked_again() -> void:
+	var session := Session.new(Vector2i(10, 10))
+	var heard: Array[String] = []
+	session.died.connect(func() -> void: heard.append("died"))
+	session.turn(Vector2i.UP)
+	for i in 8:
+		session.tick()
+	assert_eq(heard, ["died"] as Array[String])
+
 func _curled() -> Session:
 	var session := Session.new(Vector2i(10, 10))
 	var body: Array[Vector2i] = [Vector2i(5, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(4, 5)]

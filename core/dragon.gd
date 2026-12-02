@@ -21,11 +21,12 @@ func _init(grid_size: Vector2i, length := 4) -> void:
 
 ## Queue a turn. Ignored if it would reverse into the neck or repeat the last turn,
 ## so two quick key presses within one tick still behave.
-func turn(direction: Vector2i) -> void:
+func turn(direction: Vector2i) -> bool:
 	var last: Vector2i = heading if _turns.is_empty() else _turns.back()
 	if direction == last or direction == -last or _turns.size() >= MAX_QUEUED_TURNS:
-		return
+		return false
 	_turns.append(direction)
+	return true
 
 
 func grow(cells: int) -> void:

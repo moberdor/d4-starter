@@ -11,6 +11,7 @@ const DIRECTIONS := {
 	"ui_left": Vector2i.LEFT,
 	"ui_right": Vector2i.RIGHT,
 }
+const SOUNDS := ["turn", "eat", "die"]
 
 var session := Session.new(GRID, randi())
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
@@ -21,12 +22,15 @@ var message := Label.new()
 var shade := ColorRect.new()
 var camera := Camera3D.new()
 var _clock := 0.0
+var sounds := {}
 
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
 	_build_stage()
 	_build_hud()
+	_load_sounds()
+	_listen()
 	_draw_session()
 
 
@@ -35,6 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if session.over:
 		if event.is_action_pressed("ui_accept"):
 			session = Session.new(GRID, randi())
+			_listen()
 			_draw_session()
 		return
 	for action in DIRECTIONS:
@@ -84,6 +89,21 @@ func _follow(delta: float) -> void:
 	camera.position = camera.position.lerp(target, 1 - exp(-3 * delta))
 	camera.look_at(camera.position - CAMERA_OFFSET)
 
+
+func _load_sounds() -> void:
+	for sound_name in SOUNDS:
+		var player := AudioStreamPlayer.new()
+		player.stream = load("res://sfx/%s.wav" % sound_name)
+		add_child(player)
+		sounds[sound_name] = player
+
+func _listen() -> void:
+	session.turned.connect(_play.bind("turn"))
+	session.ate.connect(_play.bind("eat"))
+	session.died.connect(_play.bind("die"))
+
+func _play(sound_name: String) -> void:
+	sounds[sound_name].play()
 
 func _draw_session() -> void:
 	_draw_dragon()
