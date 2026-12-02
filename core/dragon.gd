@@ -33,6 +33,11 @@ func grow(cells: int) -> void:
 	_growing += cells
 
 
+func place(head: Vector2i) -> void:
+	for i in body.size():
+		body[i] = head - heading * i
+
+
 ## Advance one cell, taking the next queued turn first. Wrapping around the grid is a
 ## placeholder: once Session ends the run at solid tiles, the dragon never reaches an edge.
 func tick() -> void:

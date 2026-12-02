@@ -6,8 +6,8 @@ extends RefCounted
 
 ## What each tile kind means to the rules.
 const TILES := {
-	"floor": {"solid": false},
-	"wall": {"solid": true},
+	"floor": {"solid": false, "symbol": "."},
+	"wall": {"solid": true, "symbol": "#"},
 }
 
 var size: Vector2i

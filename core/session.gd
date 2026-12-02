@@ -26,6 +26,14 @@ func _init(grid_size: Vector2i, rng_seed := 0) -> void:
 	place_firefly()
 
 
+static func from_level(level: Level, rng_seed := 0) -> Session:
+	var session := Session.new(level.board.size, rng_seed)
+	session.board = level.board
+	session.dragon.place(level.start)
+	session.place_firefly()
+	return session
+
+
 func turn(direction: Vector2i) -> void:
 	started = true
 	if dragon.turn(direction):
