@@ -2,9 +2,11 @@
 
 [Play Purple Glowworm]: https://moberdor.github.io/d4-starter/ 
 
-A 3D grid based worm game using generated 3D assets, scripted sound effects, and text based levels; built with Godot, GDScript, and Blender.
+<img width="511" height="276" alt="Screenshot 2026-12-02 at 3 54 50 PM" src="https://github.com/user-attachments/assets/0d0444a4-bd48-46cd-88bb-de9c3d2e4634" />
 
 Control a purple glowworm crawling through a garden at night. Eat glowing fireflies to grow and increase score while avoiding walls and your own body.
+
+A 3D grid based worm game using generated 3D assets, scripted sound effects, and text based levels; built with Godot, GDScript, and Blender.
 
 ## How to Play
 
