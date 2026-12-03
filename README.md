@@ -1,6 +1,4 @@
-# Purple Glowworm
-
-[Play Purple Glowworm]: https://moberdor.github.io/d4-starter/ 
+# Play Purple Glowworm: https://moberdor.github.io/d4-starter/ 
 
 <img width="511" height="276" alt="Screenshot 2026-12-02 at 3 54 50 PM" src="https://github.com/user-attachments/assets/0d0444a4-bd48-46cd-88bb-de9c3d2e4634" />
 
