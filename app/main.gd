@@ -12,6 +12,7 @@ const DIRECTIONS := {
 	"ui_right": Vector2i.RIGHT,
 }
 const SOUNDS := ["turn", "eat", "die"]
+const FIREFLIES_PER_LEVEL := 10
 
 var levels := Level.files()
 var level := 0
@@ -59,6 +60,11 @@ func _process(delta: float) -> void:
 	while _clock >= TICK_SECONDS:
 		_clock -= TICK_SECONDS
 		session.tick()
+
+		if session.score >= FIREFLIES_PER_LEVEL:
+			_next_level()
+			return
+
 		_draw_session()
 	firefly.rotate_y(delta * 2)
 	_follow(delta)
@@ -161,3 +167,11 @@ func _draw_dragon() -> void:
 
 func _center(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + 0.5, 0, cell.y + 0.5)
+
+
+func _next_level() -> void:
+	if level + 1 < levels.size():
+		_start(level + 1)
+	else:
+		level = 0
+		_start(level)
